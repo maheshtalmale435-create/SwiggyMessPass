@@ -319,6 +319,49 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
+      {/* Mobile Compact Location + Search Bar (App-like Swiggy Header) */}
+      <div className="border-t border-[#E9E9EB]/70 bg-[#F7F7F7]/80 px-4 py-2 md:hidden">
+        <div className="flex items-center gap-2">
+          <select
+            aria-label="Select campus hub"
+            value={state.campusHub}
+            onChange={(e) => setCampusHub(e.target.value)}
+            className="max-w-[148px] shrink-0 truncate rounded-xl border border-[#E9E9EB] bg-white px-2.5 py-2 text-[11px] font-bold text-[#282C3F] focus:border-[#FC8019] focus:outline-none"
+          >
+            {CAMPUS_HUBS.map((hub) => (
+              <option key={hub} value={hub}>
+                {hub.split(',')[0]}
+              </option>
+            ))}
+          </select>
+
+          <form onSubmit={handleSearchSubmit} className="relative min-w-0 flex-1" role="search">
+            <Search
+              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#686B78]"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search messes or dishes"
+              aria-label="Search messes or dishes"
+              className="w-full rounded-xl border border-[#E9E9EB] bg-white py-2 pl-8 pr-8 text-xs font-medium text-[#282C3F] placeholder-[#686B78] focus:border-[#FC8019] focus:outline-none"
+            />
+            <button
+              type="button"
+              onClick={handleVoiceSearch}
+              aria-label="Voice search"
+              className={`absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg p-1 ${
+                listening ? 'animate-pulse bg-[#FC8019] text-white' : 'text-[#686B78]'
+              }`}
+            >
+              <Mic className="h-3.5 w-3.5" />
+            </button>
+          </form>
+        </div>
+      </div>
+
       {/* Row 2: Dedicated Desktop Navigation Strip (Never overlaps Row 1) */}
       <div className="hidden border-t border-[#E9E9EB]/80 bg-[#F7F7F7]/60 md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">

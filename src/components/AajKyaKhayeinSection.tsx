@@ -188,7 +188,7 @@ export const AajKyaKhayeinSection: React.FC = () => {
                       to={`/mess/${current.messId}`}
                       className="group flex flex-col items-center text-center"
                     >
-                      <div className="h-18 w-18 overflow-hidden rounded-full border-2 border-white/20 bg-[#282C3F] p-0.5 transition group-hover:border-[#FC8019]">
+                      <div className="h-14 w-14 overflow-hidden rounded-full border-2 border-white/20 bg-[#282C3F] p-0.5 transition group-hover:border-[#FC8019] sm:h-18 sm:w-18">
                         <img
                           src={assetUrl(d.image)}
                           alt={d.name}
@@ -218,10 +218,10 @@ export const AajKyaKhayeinSection: React.FC = () => {
 
           {/* Right: Rotating Dish Orbit Globe */}
           <div className="flex items-center justify-center lg:col-span-6">
-            <div className="relative flex h-[320px] w-[320px] items-center justify-center sm:h-[380px] sm:w-[380px]">
+            <div className="relative flex h-[264px] w-[264px] items-center justify-center sm:h-[380px] sm:w-[380px]">
               {/* Concentric Orbit Rings */}
               <div className="absolute inset-4 rounded-full border border-dashed border-white/15" />
-              <div className="absolute inset-16 rounded-full border border-white/10" />
+              <div className="absolute inset-14 rounded-full border border-white/10 sm:inset-16" />
 
               {/* Center Hero Plate */}
               <motion.div
@@ -229,7 +229,7 @@ export const AajKyaKhayeinSection: React.FC = () => {
                 initial={{ scale: 0.85, rotate: -12 }}
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                className="relative z-10 h-28 w-28 overflow-hidden rounded-full border-4 border-[#FC8019] shadow-[0_0_40px_rgba(252,128,25,0.35)] sm:h-32 sm:w-32"
+                className="relative z-10 h-22 w-22 overflow-hidden rounded-full border-4 border-[#FC8019] shadow-[0_0_40px_rgba(252,128,25,0.35)] sm:h-32 sm:w-32"
               >
                 <img
                   src={assetUrl(current.dishes[0].image)}
@@ -262,7 +262,7 @@ export const AajKyaKhayeinSection: React.FC = () => {
                         animate={{ rotate: -360 }}
                         transition={{ duration: 42, repeat: Infinity, ease: 'linear' }}
                         whileHover={{ scale: 1.22 }}
-                        className="h-14 w-14 overflow-hidden rounded-full border-2 border-white/80 bg-[#282C3F] shadow-lg sm:h-16 sm:w-16"
+                        className="h-11 w-11 overflow-hidden rounded-full border-2 border-white/80 bg-[#282C3F] shadow-lg sm:h-16 sm:w-16"
                       >
                         <img src={assetUrl(img)} alt="" className="h-full w-full object-cover" />
                       </motion.div>

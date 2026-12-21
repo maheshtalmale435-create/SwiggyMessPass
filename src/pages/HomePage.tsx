@@ -21,9 +21,8 @@ import { MessCard } from '../components/MessCard';
 import { DishCard } from '../components/DishCard';
 import { MotionReveal } from '../components/MotionReveal';
 import { LiveSwapPlayground } from '../components/LiveSwapPlayground';
-import { SavingsCalculator } from '../components/SavingsCalculator';
+import { CreditProtectionSection } from '../components/CreditProtectionSection';
 import { ComparisonSection } from '../components/ComparisonSection';
-import { KhanaSkipSection } from '../components/KhanaSkipSection';
 import { AajKyaKhayeinSection } from '../components/AajKyaKhayeinSection';
 import { assetUrl } from '../utils/assetUrl';
 
@@ -310,8 +309,6 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <KhanaSkipSection />
-
       <LiveSwapPlayground />
 
       {/* FEATURED MESSES */}
@@ -332,9 +329,13 @@ export const HomePage: React.FC = () => {
           </div>
         </MotionReveal>
 
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 no-scrollbar sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible lg:grid-cols-3">
           {hubMesses.map((mess, idx) => (
-            <MotionReveal key={mess.id} delayMs={(idx % 3) * 80}>
+            <MotionReveal
+              key={mess.id}
+              delayMs={(idx % 3) * 80}
+              className="w-[82vw] shrink-0 snap-start sm:w-auto"
+            >
               <MessCard mess={mess} showMenuPreview />
             </MotionReveal>
           ))}
@@ -360,11 +361,15 @@ export const HomePage: React.FC = () => {
             </div>
           </MotionReveal>
 
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 no-scrollbar sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-4">
             {popularDishes.map((item, idx) => {
               const mess = state.messes.find((m) => m.id === item.messId);
               return (
-                <MotionReveal key={item.id} delayMs={(idx % 4) * 70}>
+                <MotionReveal
+                  key={item.id}
+                  delayMs={(idx % 4) * 70}
+                  className="w-[70vw] shrink-0 snap-start sm:w-auto"
+                >
                   <DishCard item={item} messName={mess?.name ?? 'Partner Mess'} />
                 </MotionReveal>
               );
@@ -373,7 +378,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <SavingsCalculator />
+      <CreditProtectionSection />
 
       <ComparisonSection />
 

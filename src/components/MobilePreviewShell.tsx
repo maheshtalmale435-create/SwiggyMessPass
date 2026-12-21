@@ -11,6 +11,7 @@ const QUICK_ROUTES = [
   { path: '/orders', label: 'QR Pass' },
   { path: '/wallet', label: 'Wallet' },
   { path: '/partner', label: 'Partner' },
+  { path: '/admin', label: 'Admin' },
 ];
 
 export const MobilePreviewShell: React.FC = () => {
@@ -87,10 +88,10 @@ export const MobilePreviewShell: React.FC = () => {
       </header>
 
       {/* Centered Smartphone Frame */}
-      <div className="flex flex-1 items-center justify-center p-4 sm:p-6">
-        <div className="relative w-[398px] max-w-full rounded-[44px] border-[6px] border-[#3C4057] bg-[#11131C] p-2.5 shadow-[0_28px_80px_rgba(0,0,0,0.6)]">
+      <div className="flex flex-1 items-center justify-center p-3 sm:p-5">
+        <div className="relative w-[398px] max-w-full rounded-[42px] border-[6px] border-[#3C4057] bg-[#11131C] p-2 shadow-[0_28px_80px_rgba(0,0,0,0.6)]">
           {/* Top Phone Speaker & Status Bar */}
-          <div className="flex items-center justify-between rounded-t-[32px] bg-white px-6 pb-1.5 pt-2 text-[11px] font-bold text-[#282C3F]">
+          <div className="flex items-center justify-between rounded-t-[30px] bg-white px-6 pb-1.5 pt-2 text-[11px] font-bold text-[#282C3F]">
             <span>5:57</span>
             <div className="h-4 w-24 rounded-full bg-[#11131C]" aria-hidden="true" />
             <span>5G • 94%</span>
@@ -99,7 +100,7 @@ export const MobilePreviewShell: React.FC = () => {
           <iframe
             title="Swiggy MessPass Mobile Preview"
             src={iframeSrc}
-            className="h-[740px] w-full rounded-b-[32px] bg-white"
+            className="h-[min(740px,calc(100dvh-145px))] w-full rounded-b-[30px] bg-white"
           />
         </div>
       </div>

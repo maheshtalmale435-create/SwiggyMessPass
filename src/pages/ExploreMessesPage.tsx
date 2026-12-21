@@ -196,7 +196,7 @@ export const ExploreMessesPage: React.FC = () => {
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 md:col-span-8">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar md:col-span-8 md:flex-wrap md:overflow-visible md:pb-0">
             <select
               aria-label="Sort messes"
               value={sortBy}
