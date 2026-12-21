@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import {
   ArrowRight,
   CalendarCheck,
@@ -198,24 +199,32 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ANIMATED OFFER & HIGHLIGHT BAR */}
-      <section className="border-b border-[#E9E9EB] bg-[#282C3F] py-3 text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 text-xs sm:px-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#FC8019] via-[#FF9F4A] to-[#FC8019] px-3 py-1 font-extrabold text-white animate-mp-shimmer">
-              <Tag className="h-3.5 w-3.5" aria-hidden="true" />
-              USE CODE: CAMPUS50
-            </span>
-            <span className="font-medium text-white/90">
-              Flat ₹50 off on Weekly & Monthly MessPass checkout + ₹10 reward on smart demand picks!
-            </span>
-          </div>
-          <Link
-            to="/plans"
-            className="shrink-0 whitespace-nowrap font-bold text-[#FC8019] hover:underline"
+      {/* ANIMATED OFFER & HIGHLIGHT MARQUEE */}
+      <section className="overflow-hidden border-b border-[#E9E9EB] bg-[#282C3F] py-3 text-white">
+        <div className="flex w-max">
+          <motion.div
+            animate={{ x: ['0%', '-50%'] }}
+            transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+            className="flex shrink-0 items-center gap-10 pr-10 text-xs"
           >
-            Claim on Plans →
-          </Link>
+            {[0, 1, 2, 3].map((idx) => (
+              <div key={idx} className="flex shrink-0 items-center gap-3 whitespace-nowrap">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#FC8019] via-[#FF9F4A] to-[#FC8019] px-3 py-1 font-extrabold text-white animate-mp-shimmer">
+                  <Tag className="h-3.5 w-3.5" aria-hidden="true" />
+                  USE CODE: CAMPUS50
+                </span>
+                <span className="font-medium text-white/90">
+                  Flat ₹50 off on Weekly &amp; Monthly MessPass checkout + ₹10 reward on smart demand picks!
+                </span>
+                <Link
+                  to="/plans"
+                  className="font-bold text-[#FC8019] hover:underline"
+                >
+                  Claim on Plans →
+                </Link>
+              </div>
+            ))}
+          </motion.div>
         </div>
       </section>
 
