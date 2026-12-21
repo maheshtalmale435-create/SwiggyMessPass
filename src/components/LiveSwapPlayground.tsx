@@ -57,8 +57,8 @@ export const LiveSwapPlayground: React.FC = () => {
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <div className="overflow-hidden rounded-3xl border border-[#E9E9EB] bg-gradient-to-br from-[#FFF8F2] via-white to-[#F7F7F7] p-6 shadow-xs sm:p-10">
+    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+      <div className="overflow-hidden rounded-2xl border border-[#E9E9EB] bg-gradient-to-br from-[#FFF8F2] via-white to-[#F7F7F7] p-4 shadow-xs sm:rounded-3xl sm:p-10">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           {/* Left Copy */}
           <div className="lg:col-span-6">
@@ -66,7 +66,7 @@ export const LiveSwapPlayground: React.FC = () => {
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               Interactive Demo — Try It Right Here
             </span>
-            <h2 className="font-display mt-3 text-2xl font-extrabold text-[#282C3F] sm:text-3xl">
+            <h2 className="font-display mt-2.5 text-xl font-extrabold text-[#282C3F] sm:mt-3 sm:text-3xl">
               Swap Kitchens or Skip Meals in One Tap
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[#686B78]">

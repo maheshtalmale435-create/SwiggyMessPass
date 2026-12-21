@@ -42,13 +42,13 @@ export const SubscriptionPlansPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-10">
       <div className="mx-auto max-w-2xl text-center">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3E8] px-3 py-1 text-xs font-bold text-[#FC8019]">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3E8] px-3 py-1 text-[11px] font-bold text-[#FC8019] sm:text-xs">
           <Info className="h-3.5 w-3.5" aria-hidden="true" />
           Demo Pricing • Simulated Subscription Checkout
         </span>
-        <h1 className="font-display mt-3 text-3xl font-extrabold text-[#282C3F] sm:text-4xl">
+        <h1 className="font-display mt-2.5 text-2xl font-extrabold text-[#282C3F] sm:mt-3 sm:text-4xl">
           Flexible Meal Plans Built for Campus Life
         </h1>
         <p className="mt-2 text-sm text-[#686B78]">

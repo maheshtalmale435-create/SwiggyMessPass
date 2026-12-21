@@ -74,7 +74,7 @@ export const MessCard: React.FC<MessCardProps> = ({
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
@@ -133,7 +133,7 @@ export const MessCard: React.FC<MessCardProps> = ({
           </div>
         </div>
 
-        <div className="mt-4 flex items-center gap-2">
+        <div className="mt-3 flex items-center gap-2 sm:mt-4">
           <Link
             to={`/mess/${mess.id}`}
             className="flex-1 whitespace-nowrap rounded-xl border border-[#FC8019] bg-white px-3 py-2 text-center text-xs font-bold text-[#FC8019] transition hover:bg-[#FFF3E8] active:scale-[0.98]"

@@ -96,7 +96,7 @@ export const AajKyaKhayeinSection: React.FC = () => {
   };
 
   return (
-    <section className="relative overflow-hidden border-y border-[#E9E9EB] bg-gradient-to-br from-[#FFF8F2] via-white to-[#FFF3E8]/70 py-12 sm:py-16">
+    <section className="relative overflow-hidden border-y border-[#E9E9EB] bg-gradient-to-br from-[#FFF8F2] via-white to-[#FFF3E8]/70 py-8 sm:py-14">
       {/* Soft Warm Ambient Glows */}
       <div
         aria-hidden="true"
@@ -116,7 +116,7 @@ export const AajKyaKhayeinSection: React.FC = () => {
               Daily Variety • 1 Pass, Many Kitchens
             </span>
 
-            <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#282C3F] sm:text-5xl sm:leading-[1.06]">
+            <h2 className="font-display mt-2.5 text-2xl font-extrabold tracking-tight text-[#282C3F] sm:mt-3 sm:text-5xl sm:leading-[1.06]">
               AAJ KYA <span className="text-[#FC8019]">KHAYEIN?</span>
             </h2>
             <p className="mt-1.5 text-sm font-bold text-[#FC8019]">

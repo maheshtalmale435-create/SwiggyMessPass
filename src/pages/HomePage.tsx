@@ -291,7 +291,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* CATEGORY SECTION */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-12">
         <MotionReveal>
           <div className="flex items-end justify-between gap-4">
             <div>
@@ -335,7 +335,7 @@ export const HomePage: React.FC = () => {
       <AajKyaKhayeinSection />
 
       {/* SMART MESS RECOMMENDATIONS */}
-      <section className="bg-[#F7F7F7] py-12">
+      <section className="bg-[#F7F7F7] py-7 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <MotionReveal>
             <div className="flex flex-wrap items-end justify-between gap-4">
@@ -360,9 +360,13 @@ export const HomePage: React.FC = () => {
             </div>
           </MotionReveal>
 
-          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 no-scrollbar md:grid md:grid-cols-2 md:gap-6 md:overflow-visible lg:grid-cols-3">
             {smartRecommended.map((mess, idx) => (
-              <MotionReveal key={mess.id} delayMs={idx * 90}>
+              <MotionReveal
+                key={mess.id}
+                delayMs={(idx % 3) * 80}
+                className="w-[76vw] shrink-0 snap-start md:w-auto"
+              >
                 <MessCard
                   mess={mess}
                   showMenuPreview
@@ -383,7 +387,7 @@ export const HomePage: React.FC = () => {
       <LiveSwapPlayground />
 
       {/* FEATURED MESSES */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-12">
         <MotionReveal>
           <div className="flex items-end justify-between gap-4">
             <div>
@@ -400,12 +404,12 @@ export const HomePage: React.FC = () => {
           </div>
         </MotionReveal>
 
-        <div className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 no-scrollbar sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible lg:grid-cols-3">
+        <div className="mt-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 no-scrollbar sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible lg:grid-cols-3">
           {hubMesses.map((mess, idx) => (
             <MotionReveal
               key={mess.id}
               delayMs={(idx % 3) * 80}
-              className="w-[82vw] shrink-0 snap-start sm:w-auto"
+              className="w-[76vw] shrink-0 snap-start sm:w-auto"
             >
               <MessCard mess={mess} showMenuPreview />
             </MotionReveal>
@@ -414,7 +418,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* TODAY'S POPULAR MENUS */}
-      <section className="border-y border-[#E9E9EB] bg-[#F7F7F7] py-12">
+      <section className="border-y border-[#E9E9EB] bg-[#F7F7F7] py-7 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <MotionReveal>
             <div className="flex items-end justify-between gap-4">
@@ -432,14 +436,14 @@ export const HomePage: React.FC = () => {
             </div>
           </MotionReveal>
 
-          <div className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 no-scrollbar sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-4">
+          <div className="mt-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 no-scrollbar sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-4">
             {popularDishes.map((item, idx) => {
               const mess = state.messes.find((m) => m.id === item.messId);
               return (
                 <MotionReveal
                   key={item.id}
                   delayMs={(idx % 4) * 70}
-                  className="w-[70vw] shrink-0 snap-start sm:w-auto"
+                  className="w-[62vw] shrink-0 snap-start sm:w-auto"
                 >
                   <DishCard item={item} messName={mess?.name ?? 'Partner Mess'} />
                 </MotionReveal>
@@ -454,19 +458,19 @@ export const HomePage: React.FC = () => {
       <ComparisonSection />
 
       {/* HOW MESSPASS WORKS */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-14">
         <MotionReveal>
           <div className="text-center">
-            <span className="text-xs font-extrabold tracking-wider text-[#FC8019] uppercase">
+            <span className="text-[11px] font-extrabold tracking-wider text-[#FC8019] uppercase sm:text-xs">
               Simple 4-Step Flow
             </span>
-            <h2 className="font-display mt-2 text-2xl font-extrabold text-[#282C3F] sm:text-3xl">
+            <h2 className="font-display mt-1.5 text-xl font-extrabold text-[#282C3F] sm:mt-2 sm:text-3xl">
               How Swiggy MessPass Works
             </h2>
           </div>
         </MotionReveal>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6 lg:grid-cols-4">
           {[
             {
               step: '01',
@@ -513,7 +517,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* WHY CHOOSE MESSPASS & VERIFIED PARTNERS */}
-      <section className="bg-[#282C3F] py-14 text-white">
+      <section className="bg-[#282C3F] py-9 text-white sm:py-14">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
           <MotionReveal>
             <div>
@@ -583,13 +587,13 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* STUDENT TESTIMONIALS */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-14">
         <MotionReveal>
-          <h2 className="font-display text-center text-2xl font-extrabold text-[#282C3F]">
+          <h2 className="font-display text-center text-xl font-extrabold text-[#282C3F] sm:text-2xl">
             Loved by Hostelers & PG Residents
           </h2>
         </MotionReveal>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="mt-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 no-scrollbar md:mt-8 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible">
           {[
             {
               name: 'Aarav Sharma',
@@ -610,8 +614,8 @@ export const HomePage: React.FC = () => {
                 'Swapping from a packed mess to Sahyadri Bhojanalay during peak lunch even gave me ₹10 cashback in my wallet. Super smart system.',
             },
           ].map((t, idx) => (
-            <MotionReveal key={t.name} delayMs={idx * 90}>
-              <blockquote className="flex h-full flex-col justify-between rounded-2xl border border-[#E9E9EB] bg-white p-6 shadow-2xs transition hover:-translate-y-1 hover:shadow-md">
+            <MotionReveal key={t.name} delayMs={idx * 90} className="w-[78vw] shrink-0 snap-start md:w-auto">
+              <blockquote className="flex h-full flex-col justify-between rounded-2xl border border-[#E9E9EB] bg-white p-4 shadow-2xs transition hover:-translate-y-1 hover:shadow-md sm:p-6">
                 <p className="text-sm leading-relaxed text-[#282C3F]">“{t.quote}”</p>
                 <footer className="mt-4 border-t border-[#E9E9EB] pt-3">
                   <p className="text-xs font-extrabold text-[#282C3F]">{t.name}</p>
@@ -624,9 +628,9 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* FAQ SECTION */}
-      <section className="border-t border-[#E9E9EB] bg-[#F7F7F7] py-14">
+      <section className="border-t border-[#E9E9EB] bg-[#F7F7F7] py-8 sm:py-14">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <h2 className="font-display text-center text-2xl font-extrabold text-[#282C3F]">
+          <h2 className="font-display text-center text-xl font-extrabold text-[#282C3F] sm:text-2xl">
             Frequently Asked Questions
           </h2>
           <div className="mt-7 space-y-3">

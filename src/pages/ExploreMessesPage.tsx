@@ -114,11 +114,11 @@ export const ExploreMessesPage: React.FC = () => {
     filteredMesses.find((m) => m.id === selectedMapMessId) ?? filteredMesses[0] ?? null;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-8">
       {/* Header & Controls */}
-      <div className="flex flex-col gap-4 border-b border-[#E9E9EB] pb-6 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-3 border-b border-[#E9E9EB] pb-4 sm:gap-4 sm:pb-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-[#282C3F] sm:text-3xl">
+          <h1 className="font-display text-xl font-extrabold text-[#282C3F] sm:text-3xl">
             Explore Verified Campus Messes
           </h1>
           <p className="mt-1 text-sm text-[#686B78]">

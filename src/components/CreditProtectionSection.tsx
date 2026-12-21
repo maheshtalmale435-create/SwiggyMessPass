@@ -30,7 +30,7 @@ export const CreditProtectionSection: React.FC = () => {
   const ringProgress = Math.min(1, totalSavings / 4500);
 
   return (
-    <section className="border-y border-[#E9E9EB] bg-[#F7F7F7] py-12 sm:py-14">
+    <section className="border-y border-[#E9E9EB] bg-[#F7F7F7] py-8 sm:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           {/* Left: Original Swiggy-Style Skip & Savings Planner */}
@@ -40,7 +40,7 @@ export const CreditProtectionSection: React.FC = () => {
               Skip Protection &amp; Savings Estimator
             </span>
 
-            <h2 className="font-display mt-3 text-2xl font-extrabold tracking-tight text-[#282C3F] sm:text-3xl">
+            <h2 className="font-display mt-2.5 text-xl font-extrabold tracking-tight text-[#282C3F] sm:mt-3 sm:text-3xl">
               Skip a Meal, Keep Every Rupee.
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#686B78]">
@@ -127,7 +127,7 @@ export const CreditProtectionSection: React.FC = () => {
 
           {/* Right: Swiggy-Native Animated Savings Summary Card */}
           <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-[#E9E9EB] bg-white p-6 shadow-md sm:p-8">
+            <div className="rounded-2xl border border-[#E9E9EB] bg-white p-4 shadow-md sm:rounded-3xl sm:p-8">
               <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
                 <div>
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF3] px-2.5 py-0.5 text-[11px] font-bold text-[#267E3E]">

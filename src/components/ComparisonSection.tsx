@@ -44,21 +44,25 @@ const COLUMNS = [
 
 export const ComparisonSection: React.FC = () => {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
       <MotionReveal>
         <div className="text-center">
-          <span className="text-xs font-extrabold tracking-wider text-[#FC8019] uppercase">
+          <span className="text-[11px] font-extrabold tracking-wider text-[#FC8019] uppercase sm:text-xs">
             Built for Campus Economics
           </span>
-          <h2 className="font-display mt-2 text-2xl font-extrabold text-[#282C3F] sm:text-3xl">
+          <h2 className="font-display mt-1.5 text-xl font-extrabold text-[#282C3F] sm:mt-2 sm:text-3xl">
             Why MessPass Beats Both Alternatives
           </h2>
         </div>
       </MotionReveal>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-3">
+      <div className="mt-6 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 no-scrollbar md:mt-8 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible">
         {COLUMNS.map((col, idx) => (
-          <MotionReveal key={col.title} delayMs={idx * 90}>
+          <MotionReveal
+            key={col.title}
+            delayMs={idx * 90}
+            className="w-[78vw] shrink-0 snap-start md:w-auto"
+          >
             <motion.div
               whileHover={{ y: -6 }}
               transition={{ type: 'spring', stiffness: 280, damping: 22 }}
