@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppProvider, useApp } from './context/AppContext';
 import { StudentLayout } from './layouts/StudentLayout';
 import { PartnerLayout } from './layouts/PartnerLayout';
@@ -42,7 +42,7 @@ function AppRoutes() {
   }
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         {/* Student & Public Routes */}
         <Route element={<StudentLayout />}>
@@ -81,7 +81,7 @@ function AppRoutes() {
       <AuthModal />
       <PaymentCheckoutModal />
       <ToastContainer />
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 

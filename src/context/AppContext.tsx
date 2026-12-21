@@ -29,6 +29,36 @@ import type {
   WalletTransaction,
 } from '../types';
 import { getOffsetDate } from '../utils/format';
+import { assetUrl } from '../utils/assetUrl';
+
+const STATIC_STORAGE_KEY = 'swiggy_messpass_static_v1';
+
+function normalizeImages(s: PersistedState): PersistedState {
+  return {
+    ...s,
+    messes: s.messes.map((m) => ({
+      ...m,
+      image: assetUrl(m.image),
+      bannerImage: assetUrl(m.bannerImage),
+    })),
+    menuItems: s.menuItems.map((item) => ({
+      ...item,
+      image: assetUrl(item.image),
+    })),
+  };
+}
+
+function loadStaticFallback(): PersistedState {
+  try {
+    const raw = localStorage.getItem(STATIC_STORAGE_KEY);
+    if (raw) {
+      return normalizeImages({ ...buildInitialPersistedState(), ...JSON.parse(raw) });
+    }
+  } catch {
+    // ignore
+  }
+  return normalizeImages(buildInitialPersistedState());
+}
 
 export interface ToastMessage {
   id: string;
@@ -219,7 +249,7 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | null>(null);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [state, setState] = useState<PersistedState>(buildInitialPersistedState);
+  const [state, setState] = useState<PersistedState>(loadStaticFallback);
   const [backendConnected, setBackendConnected] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -234,11 +264,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     (window.location.search.includes('view=mobile') || window.self !== window.top);
 
   useEffect(() => {
+    if (!backendConnected) {
+      try {
+        localStorage.setItem(STATIC_STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // ignore storage quota errors
+      }
+    }
+  }, [state, backendConnected]);
+
+  useEffect(() => {
     let active = true;
     apiRequest<PersistedState>('/api/state')
       .then((serverState) => {
         if (!active) return;
-        setState(serverState);
+        setState(normalizeImages(serverState));
         setBackendConnected(true);
       })
       .catch(() => {
@@ -619,11 +659,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const topUpWallet = async (amount: number, paymentMethodLabel = 'UPI Instant') => {
     if (amount <= 0) return;
-    const res = await apiRequest<{ state: PersistedState }>('/api/wallet/topup', {
-      method: 'POST',
-      body: JSON.stringify({ amount, paymentMethodLabel }),
-    });
-    setState(res.state);
+    try {
+      const res = await apiRequest<{ state: PersistedState }>('/api/wallet/topup', {
+        method: 'POST',
+        body: JSON.stringify({ amount, paymentMethodLabel }),
+      });
+      setState(normalizeImages(res.state));
+    } catch {
+      setState((prev) => ({
+        ...prev,
+        walletBalance: prev.walletBalance + amount,
+        transactions: [
+          {
+            id: `tx-${Date.now()}`,
+            title: 'Wallet Top-Up',
+            description: `Added ₹${amount} via ${paymentMethodLabel}`,
+            date: getOffsetDate(0),
+            type: 'topup',
+            amountInr: amount,
+            creditsDelta: 0,
+            status: 'credited',
+            paymentMethod: paymentMethodLabel,
+          },
+          ...prev.transactions,
+        ],
+      }));
+    }
     pushToast({ title: `₹${amount} added to wallet`, description: `Paid via ${paymentMethodLabel}`, variant: 'success' });
   };
 
@@ -729,9 +790,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const resetDemoData = async () => {
-    const res = await apiRequest<{ state: PersistedState }>('/api/demo/reset', { method: 'POST' });
-    setState(res.state);
-    pushToast({ title: 'Demo database reset', description: 'Restored fresh server seed data.', variant: 'info' });
+    try {
+      const res = await apiRequest<{ state: PersistedState }>('/api/demo/reset', { method: 'POST' });
+      setState(normalizeImages(res.state));
+    } catch {
+      localStorage.removeItem(STATIC_STORAGE_KEY);
+      setState(normalizeImages(buildInitialPersistedState()));
+    }
+    pushToast({ title: 'Demo database reset', description: 'Restored fresh seed data.', variant: 'info' });
   };
 
   const value: AppContextValue = {

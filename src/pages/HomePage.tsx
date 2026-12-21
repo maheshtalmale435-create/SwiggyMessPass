@@ -20,6 +20,7 @@ import { useApp } from '../context/AppContext';
 import { MessCard } from '../components/MessCard';
 import { DishCard } from '../components/DishCard';
 import { MotionReveal } from '../components/MotionReveal';
+import { assetUrl } from '../utils/assetUrl';
 
 const FAQS = [
   {
@@ -160,7 +161,7 @@ export const HomePage: React.FC = () => {
 
             <div className="overflow-hidden rounded-3xl border border-[#E9E9EB] bg-white p-2 shadow-xl">
               <img
-                src="/images/hero-thali.jpg"
+                src={assetUrl('/images/hero-thali.jpg')}
                 alt="Fresh Indian deluxe mess thali with paneer butter masala, dal tadka, butter naan, and rice"
                 fetchPriority="high"
                 className="aspect-[4/3] w-full rounded-2xl object-cover transition-transform duration-700 hover:scale-[1.03]"
@@ -240,7 +241,7 @@ export const HomePage: React.FC = () => {
               >
                 <div className="h-16 w-16 overflow-hidden rounded-full border-2 border-[#FFF3E8] bg-[#F7F7F7] transition-all group-hover:border-[#FC8019]">
                   <img
-                    src={cat.image}
+                    src={assetUrl(cat.image)}
                     alt={cat.label}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"

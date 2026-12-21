@@ -16,11 +16,12 @@ const QUICK_ROUTES = [
 export const MobilePreviewShell: React.FC = () => {
   const { setMobilePreview, backendConnected } = useApp();
   const [frameRoute, setFrameRoute] = useState(
-    () => window.location.pathname || '/'
+    () => window.location.hash.replace(/^#/, '') || '/'
   );
   const [reloadKey, setReloadKey] = useState(0);
 
-  const iframeSrc = `${frameRoute}?view=mobile&r=${reloadKey}`;
+  const basePath = window.location.pathname || '/';
+  const iframeSrc = `${basePath}?view=mobile&r=${reloadKey}#${frameRoute}`;
 
   return (
     <div className="flex min-h-screen flex-col bg-[#1F2230] text-white">
