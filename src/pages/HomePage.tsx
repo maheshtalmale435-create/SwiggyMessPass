@@ -75,8 +75,70 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="overflow-x-clip">
-      {/* HERO SECTION */}
-      <section className="relative border-b border-[#E9E9EB] bg-gradient-to-br from-[#FFF8F2] via-white to-[#FFF3E8]/60">
+      {/* MOBILE-NATIVE APP HERO (< 768px) */}
+      <section className="px-4 pb-4 pt-3 md:hidden">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#FC8019] to-[#FF9838] p-4 text-white shadow-md">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <span className="inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-bold uppercase">
+                One Pass • Multiple Messes
+              </span>
+              <h1 className="font-display mt-1.5 text-xl font-extrabold leading-tight">
+                Your Daily Meals, Your Way!
+              </h1>
+              <p className="mt-1 text-[11px] text-white/90">
+                {state.subscription.remainingCredits} credits left • Swap or skip anytime
+              </p>
+              <div className="mt-3 flex gap-2">
+                <Link
+                  to="/explore"
+                  className="rounded-xl bg-white px-3.5 py-1.5 text-[11px] font-extrabold text-[#FC8019] shadow-xs"
+                >
+                  Explore Messes
+                </Link>
+                <Link
+                  to="/plans"
+                  className="rounded-xl bg-black/20 px-3 py-1.5 text-[11px] font-bold text-white"
+                >
+                  Plans
+                </Link>
+              </div>
+            </div>
+            <img
+              src={assetUrl('/images/hero-thali.jpg')}
+              alt="Deluxe Indian thali"
+              className="h-24 w-24 shrink-0 rounded-2xl border-2 border-white/60 object-cover shadow-md"
+            />
+          </div>
+        </div>
+
+        {/* 4-Button Mobile Quick Action Strip */}
+        <div className="mt-3 grid grid-cols-4 gap-2">
+          {[
+            { to: '/reserve', label: 'Reserve', icon: CalendarCheck, tint: 'bg-[#FFF3E8] text-[#FC8019]' },
+            { to: '/subscription', label: `${state.subscription.remainingCredits} Credits`, icon: Sparkles, tint: 'bg-[#ECFDF3] text-[#267E3E]' },
+            { to: '/orders', label: 'Scan QR', icon: QrCode, tint: 'bg-[#EFF6FF] text-[#1D4ED8]' },
+            { to: '/plans', label: 'Meal Plans', icon: CreditCard, tint: 'bg-[#F7F7F7] text-[#282C3F]' },
+          ].map((qa) => {
+            const Icon = qa.icon;
+            return (
+              <Link
+                key={qa.to}
+                to={qa.to}
+                className="flex flex-col items-center rounded-2xl border border-[#E9E9EB] bg-white px-1.5 py-2.5 text-center shadow-2xs active:scale-95"
+              >
+                <span className={`flex h-8 w-8 items-center justify-center rounded-xl ${qa.tint}`}>
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span className="mt-1.5 text-[10px] font-extrabold text-[#282C3F]">{qa.label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* DESKTOP & TABLET HERO SECTION (>= 768px) */}
+      <section className="relative hidden border-b border-[#E9E9EB] bg-gradient-to-br from-[#FFF8F2] via-white to-[#FFF3E8]/60 md:block">
         {/* Ambient Decorative Blur Orbs */}
         <div
           aria-hidden="true"

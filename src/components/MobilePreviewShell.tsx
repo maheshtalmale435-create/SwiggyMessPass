@@ -46,7 +46,7 @@ export const MobilePreviewShell: React.FC = () => {
         </div>
 
         {/* Quick Mobile Route Jumpers */}
-        <div className="hidden items-center gap-1 overflow-x-auto no-scrollbar xl:flex">
+        <div className="hidden items-center gap-1 overflow-x-auto no-scrollbar md:flex">
           {QUICK_ROUTES.map((r) => (
             <button
               key={r.path}
@@ -97,8 +97,11 @@ export const MobilePreviewShell: React.FC = () => {
           <iframe
             title="Swiggy MessPass Mobile Preview"
             src={iframeSrc}
-            className="h-[min(740px,calc(100dvh-145px))] w-full rounded-b-[30px] bg-white"
+            className="h-[min(720px,calc(100dvh-145px))] w-full rounded-b-[30px] bg-white"
           />
+          <div className="pointer-events-none flex justify-center bg-transparent py-1">
+            <div className="h-1 w-28 rounded-full bg-white/30" />
+          </div>
         </div>
       </div>
     </div>

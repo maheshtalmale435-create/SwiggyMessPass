@@ -27,42 +27,42 @@ export const PartnerOverviewPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <div className="rounded-2xl border border-[#E9E9EB] bg-white p-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#686B78]">
-            <span>Today’s Total Reservations</span>
-            <CalendarCheck className="h-4 w-4 text-[#FC8019]" aria-hidden="true" />
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
+        <div className="rounded-2xl border border-[#E9E9EB] bg-white p-3.5 sm:p-5">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#686B78] sm:text-xs">
+            <span>Today’s Bookings</span>
+            <CalendarCheck className="h-4 w-4 shrink-0 text-[#FC8019]" aria-hidden="true" />
           </div>
-          <p className="font-display mt-2 text-3xl font-extrabold text-[#282C3F]">
+          <p className="font-display mt-1.5 text-2xl font-extrabold text-[#282C3F] sm:mt-2 sm:text-3xl">
             {totalReservedToday}
           </p>
-          <p className="mt-1 text-xs text-[#686B78]">Across all active slots today</p>
+          <p className="mt-0.5 text-[10px] text-[#686B78] sm:text-xs">All active slots</p>
         </div>
 
-        <div className="rounded-2xl border border-[#E9E9EB] bg-white p-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#686B78]">
-            <span>Lunch vs Dinner Bookings</span>
-            <Users className="h-4 w-4 text-[#FC8019]" aria-hidden="true" />
+        <div className="rounded-2xl border border-[#E9E9EB] bg-white p-3.5 sm:p-5">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#686B78] sm:text-xs">
+            <span>Est. Revenue</span>
+            <IndianRupee className="h-4 w-4 shrink-0 text-[#267E3E]" aria-hidden="true" />
           </div>
-          <p className="font-display mt-2 text-2xl font-extrabold text-[#282C3F]">
+          <p className="font-display mt-1.5 text-2xl font-extrabold text-[#267E3E] sm:mt-2 sm:text-3xl">
+            ₹{estRevenue.toLocaleString('en-IN')}
+          </p>
+          <p className="mt-0.5 text-[10px] text-[#686B78] sm:text-xs">
+            {redeemedCount} QR verified
+          </p>
+        </div>
+
+        <div className="col-span-2 rounded-2xl border border-[#E9E9EB] bg-white p-3.5 sm:p-5 xl:col-span-1">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#686B78] sm:text-xs">
+            <span>Lunch vs Dinner Bookings</span>
+            <Users className="h-4 w-4 shrink-0 text-[#FC8019]" aria-hidden="true" />
+          </div>
+          <p className="font-display mt-1.5 text-base font-extrabold text-[#282C3F] sm:mt-2 sm:text-xl">
             {mess.slots.lunch.reserved}/{mess.slots.lunch.capacity} Lunch •{' '}
             {mess.slots.dinner.reserved}/{mess.slots.dinner.capacity} Dinner
           </p>
-          <p className="mt-1 text-xs font-semibold text-[#267E3E]">
+          <p className="mt-0.5 text-[11px] font-semibold text-[#267E3E]">
             {availableCap} total seats remaining today
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-[#E9E9EB] bg-white p-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#686B78]">
-            <span>Meals Redeemed & Est. Revenue</span>
-            <IndianRupee className="h-4 w-4 text-[#267E3E]" aria-hidden="true" />
-          </div>
-          <p className="font-display mt-2 text-3xl font-extrabold text-[#267E3E]">
-            ₹{estRevenue.toLocaleString('en-IN')}
-          </p>
-          <p className="mt-1 text-xs text-[#686B78]">
-            {redeemedCount} student QR passes verified • Demo estimate
           </p>
         </div>
       </div>

@@ -166,9 +166,9 @@ export const AdminLayout: React.FC = () => {
             )}
             <Link
               to="/"
-              className="whitespace-nowrap rounded-xl border border-[#E9E9EB] px-3 py-1.5 text-xs font-bold text-[#282C3F] hover:border-[#FC8019] hover:text-[#FC8019] lg:hidden"
+              className="shrink-0 whitespace-nowrap rounded-xl border border-[#E9E9EB] px-3 py-1.5 text-xs font-bold text-[#282C3F] hover:border-[#FC8019] hover:text-[#FC8019] lg:hidden"
             >
-              Student View
+              Student
             </Link>
           </div>
         </header>
@@ -195,9 +195,34 @@ export const AdminLayout: React.FC = () => {
           </div>
         )}
 
-        <main className="flex-1 p-4 sm:p-6">
+        <main className="flex-1 p-4 pb-20 sm:p-6 lg:pb-6">
           <Outlet />
         </main>
+
+        {/* Mobile Admin Bottom Navigation */}
+        <nav
+          aria-label="Admin mobile navigation"
+          className="fixed inset-x-0 bottom-0 z-40 flex border-t border-[#E9E9EB] bg-white/95 backdrop-blur-md lg:hidden"
+        >
+          {links.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-bold ${
+                    isActive ? 'text-[#FC8019]' : 'text-[#686B78]'
+                  }`
+                }
+              >
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                <span className="truncate">{item.label.split(' ')[0]}</span>
+              </NavLink>
+            );
+          })}
+        </nav>
       </div>
     </div>
   );
