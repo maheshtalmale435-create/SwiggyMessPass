@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -25,10 +25,6 @@ export const Footer: React.FC = () => {
               One Pass. Multiple Messes. Your Choice Every Day. Built for college students,
               hostelers, and PG residents across India.
             </p>
-            <div className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1.5 text-[11px] font-medium text-white/90">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#FC8019]" aria-hidden="true" />
-              Interactive Prototype • Local Demo Mode
-            </div>
           </div>
 
           <div>
