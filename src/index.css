@@ -17,6 +17,13 @@
 }
 
 @layer base {
+  html,
+  body,
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   html {
     font-family: var(--font-sans);
     color: var(--color-ink);

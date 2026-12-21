@@ -74,7 +74,7 @@ export const HomePage: React.FC = () => {
     .slice(0, 8);
 
   return (
-    <div className="overflow-x-clip">
+    <div className="w-full max-w-full overflow-x-clip">
       {/* MOBILE-NATIVE APP HERO (< 768px) */}
       <section className="px-4 pb-4 pt-3 md:hidden">
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#FC8019] to-[#FF9838] p-4 text-white shadow-md">
@@ -262,7 +262,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ANIMATED OFFER & HIGHLIGHT MARQUEE */}
-      <section className="overflow-hidden border-b border-[#E9E9EB] bg-[#282C3F] py-3 text-white">
+      <section className="w-full max-w-full overflow-hidden border-b border-[#E9E9EB] bg-[#282C3F] py-2.5 text-white sm:py-3">
         <div className="flex w-max">
           <motion.div
             animate={{ x: ['0%', '-50%'] }}
