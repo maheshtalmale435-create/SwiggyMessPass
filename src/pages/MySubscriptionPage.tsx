@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion } from 'motion/react';
 import {
   ArrowLeftRight,
   Calendar,
@@ -95,20 +96,42 @@ export const MySubscriptionPage: React.FC = () => {
           <p className="mt-1 text-xs text-[#686B78]">ID: {state.subscription.id}</p>
         </div>
 
-        <div className="rounded-2xl border border-[#FC8019]/30 bg-[#FFF3E8]/60 p-5 shadow-2xs">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#282C3F]">
-            <span>Remaining Credits</span>
-            <UtensilsCrossed className="h-4 w-4 text-[#FC8019]" aria-hidden="true" />
+        <div className="flex items-center justify-between rounded-2xl border border-[#FC8019]/30 bg-[#FFF3E8]/60 p-5 shadow-2xs">
+          <div>
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#282C3F]">
+              <UtensilsCrossed className="h-4 w-4 text-[#FC8019]" aria-hidden="true" />
+              <span>Remaining Credits</span>
+            </div>
+            <p className="font-display mt-2 text-3xl font-extrabold text-[#FC8019]">
+              {state.subscription.remainingCredits}
+              <span className="ml-1.5 text-xs font-bold text-[#686B78]">
+                / {state.subscription.totalCredits}
+              </span>
+            </p>
+            <p className="mt-1 text-xs font-medium text-[#282C3F]">
+              {state.subscription.mealsUsed} meals used so far
+            </p>
           </div>
-          <p className="font-display mt-2 text-3xl font-extrabold text-[#FC8019]">
-            {state.subscription.remainingCredits}
-            <span className="ml-1.5 text-xs font-bold text-[#686B78]">
-              / {state.subscription.totalCredits}
-            </span>
-          </p>
-          <p className="mt-1 text-xs font-medium text-[#282C3F]">
-            {state.subscription.mealsUsed} meals used so far
-          </p>
+          <svg width="56" height="56" viewBox="0 0 56 56" className="shrink-0 -rotate-90" aria-hidden="true">
+            <circle cx="28" cy="28" r="22" fill="none" stroke="#FFE2C7" strokeWidth="5" />
+            <motion.circle
+              cx="28"
+              cy="28"
+              r="22"
+              fill="none"
+              stroke="#FC8019"
+              strokeWidth="5"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{
+                pathLength: Math.min(
+                  1,
+                  state.subscription.remainingCredits / Math.max(1, state.subscription.totalCredits)
+                ),
+              }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            />
+          </svg>
         </div>
 
         <div className="rounded-2xl border border-[#E9E9EB] bg-white p-5 shadow-2xs">

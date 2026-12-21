@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { motion } from 'motion/react';
 import {
   ArrowLeft,
   Calendar,
@@ -188,12 +189,17 @@ export const MessDetailsPage: React.FC = () => {
                     aria-selected={selected}
                     onClick={() => setActiveSlot(slot)}
                     className={`relative whitespace-nowrap px-4 py-3 text-sm font-bold transition ${
-                      selected
-                        ? 'text-[#FC8019] after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-[#FC8019]'
-                        : 'text-[#686B78] hover:text-[#282C3F]'
+                      selected ? 'text-[#FC8019]' : 'text-[#686B78] hover:text-[#282C3F]'
                     }`}
                   >
                     {formatSlotLabel(slot)}
+                    {selected && (
+                      <motion.span
+                        layoutId="mess-tab-underline"
+                        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                        className="absolute inset-x-0 bottom-0 h-[3px] bg-[#FC8019]"
+                      />
+                    )}
                   </button>
                 );
               })}

@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { motion } from 'motion/react';
 import {
   Bell,
   ChevronDown,
   LogOut,
   MapPin,
   Menu,
+  Mic,
   Search,
   ShieldCheck,
   Smartphone,
@@ -30,12 +32,15 @@ export const Navbar: React.FC = () => {
     logout,
     markNotificationRead,
     markAllNotificationsRead,
+    pushToast,
   } = useApp();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [locationOpen, setLocationOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [listening, setListening] = useState(false);
 
   const unreadCount = state.notifications.filter((n) => !n.read).length;
 
@@ -44,11 +49,53 @@ export const Navbar: React.FC = () => {
     navigate(`/explore${searchQuery.trim() ? `?q=${encodeURIComponent(searchQuery.trim())}` : ''}`);
   };
 
+  const handleVoiceSearch = () => {
+    const win = window as unknown as {
+      SpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void;
+        onerror: () => void;
+        onend: () => void;
+        start: () => void;
+      };
+      webkitSpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void;
+        onerror: () => void;
+        onend: () => void;
+        start: () => void;
+      };
+    };
+    const SpeechRec = win.SpeechRecognition || win.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      pushToast({
+        title: 'Voice search unavailable',
+        description: 'Your browser does not support Web Speech recognition. Try typing instead.',
+        variant: 'info',
+      });
+      return;
+    }
+    const rec = new SpeechRec();
+    rec.lang = 'en-IN';
+    rec.interimResults = false;
+    setListening(true);
+    rec.onresult = (event) => {
+      const spoken = event.results?.[0]?.[0]?.transcript || '';
+      if (spoken) {
+        setSearchQuery(spoken);
+        navigate(`/explore?q=${encodeURIComponent(spoken)}`);
+      }
+    };
+    rec.onerror = () => setListening(false);
+    rec.onend = () => setListening(false);
+    rec.start();
+  };
+
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `relative whitespace-nowrap px-3 py-2.5 text-xs font-bold transition-colors ${
-      isActive
-        ? 'text-[#FC8019] after:absolute after:inset-x-2 after:bottom-0 after:h-[2.5px] after:rounded-full after:bg-[#FC8019]'
-        : 'text-[#282C3F] hover:text-[#FC8019]'
+      isActive ? 'text-[#FC8019]' : 'text-[#282C3F] hover:text-[#FC8019]'
     }`;
 
   return (
@@ -132,8 +179,21 @@ export const Navbar: React.FC = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search for messes, dishes and cuisines"
               aria-label="Search for messes, dishes and cuisines"
-              className="w-full rounded-xl border border-[#E9E9EB] bg-[#F7F7F7] py-2 pl-10 pr-3 text-xs font-medium text-[#282C3F] placeholder-[#686B78] transition focus:border-[#FC8019] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E9E9EB] bg-[#F7F7F7] py-2 pl-10 pr-9 text-xs font-medium text-[#282C3F] placeholder-[#686B78] transition focus:border-[#FC8019] focus:bg-white focus:outline-none"
             />
+            <button
+              type="button"
+              onClick={handleVoiceSearch}
+              title="Voice search messes or dishes"
+              aria-label="Voice search"
+              className={`absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1 transition ${
+                listening
+                  ? 'animate-pulse bg-[#FC8019] text-white'
+                  : 'text-[#686B78] hover:text-[#FC8019]'
+              }`}
+            >
+              <Mic className="h-3.5 w-3.5" />
+            </button>
           </div>
         </form>
 
@@ -263,30 +323,32 @@ export const Navbar: React.FC = () => {
       <div className="hidden border-t border-[#E9E9EB]/80 bg-[#F7F7F7]/60 md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <nav aria-label="Primary" className="flex items-center gap-1 overflow-x-auto no-scrollbar">
-            <NavLink to="/" end className={navLinkClass}>
-              Home
-            </NavLink>
-            <NavLink to="/explore" className={navLinkClass}>
-              Explore Messes
-            </NavLink>
-            <NavLink to="/plans" className={navLinkClass}>
-              Meal Plans
-            </NavLink>
-            <NavLink to="/subscription" className={navLinkClass}>
-              My Subscription
-            </NavLink>
-            <NavLink to="/reserve" className={navLinkClass}>
-              Reserve Meal
-            </NavLink>
-            <NavLink to="/orders" className={navLinkClass}>
-              Orders & QR
-            </NavLink>
-            <NavLink to="/wallet" className={navLinkClass}>
-              Wallet
-            </NavLink>
-            <NavLink to="/profile" className={navLinkClass}>
-              Profile
-            </NavLink>
+            {[
+              { to: '/', label: 'Home', end: true },
+              { to: '/explore', label: 'Explore Messes' },
+              { to: '/plans', label: 'Meal Plans' },
+              { to: '/subscription', label: 'My Subscription' },
+              { to: '/reserve', label: 'Reserve Meal' },
+              { to: '/orders', label: 'Orders & QR' },
+              { to: '/wallet', label: 'Wallet' },
+              { to: '/profile', label: 'Profile' },
+            ].map((item) => {
+              const active = item.end
+                ? location.pathname === item.to
+                : location.pathname.startsWith(item.to);
+              return (
+                <NavLink key={item.to} to={item.to} end={item.end} className={navLinkClass}>
+                  <span>{item.label}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="nav-underline"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-x-2 bottom-0 h-[2.5px] rounded-full bg-[#FC8019]"
+                    />
+                  )}
+                </NavLink>
+              );
+            })}
           </nav>
 
           <div className="flex shrink-0 items-center gap-2 py-1.5">

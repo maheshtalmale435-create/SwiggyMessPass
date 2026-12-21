@@ -20,6 +20,9 @@ import { useApp } from '../context/AppContext';
 import { MessCard } from '../components/MessCard';
 import { DishCard } from '../components/DishCard';
 import { MotionReveal } from '../components/MotionReveal';
+import { LiveSwapPlayground } from '../components/LiveSwapPlayground';
+import { SavingsCalculator } from '../components/SavingsCalculator';
+import { ComparisonSection } from '../components/ComparisonSection';
 import { assetUrl } from '../utils/assetUrl';
 
 const FAQS = [
@@ -303,6 +306,8 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      <LiveSwapPlayground />
+
       {/* FEATURED MESSES */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <MotionReveal>
@@ -361,6 +366,10 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <SavingsCalculator />
+
+      <ComparisonSection />
 
       {/* HOW MESSPASS WORKS */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">

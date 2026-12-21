@@ -1,4 +1,5 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { MotionConfig } from 'motion/react';
 import { AppProvider, useApp } from './context/AppContext';
 import { StudentLayout } from './layouts/StudentLayout';
 import { PartnerLayout } from './layouts/PartnerLayout';
@@ -87,9 +88,11 @@ function AppRoutes() {
 
 export function App() {
   return (
-    <AppProvider>
-      <AppRoutes />
-    </AppProvider>
+    <MotionConfig reducedMotion="user">
+      <AppProvider>
+        <AppRoutes />
+      </AppProvider>
+    </MotionConfig>
   );
 }
 

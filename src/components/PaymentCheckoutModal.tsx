@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { motion } from 'motion/react';
 import {
   Building2,
   CheckCircle2,
@@ -134,10 +135,20 @@ export const PaymentCheckoutModal: React.FC = () => {
         </div>
 
         {receipt ? (
-          <div className="py-4 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#ECFDF3] text-[#267E3E]">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+            className="py-4 text-center"
+          >
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 18, delay: 0.08 }}
+              className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#ECFDF3] text-[#267E3E]"
+            >
               <CheckCircle2 className="h-8 w-8" />
-            </div>
+            </motion.div>
             <h2 className="font-display mt-3 text-xl font-extrabold text-[#282C3F]">
               {receipt.planName} Confirmed!
             </h2>
@@ -185,7 +196,7 @@ export const PaymentCheckoutModal: React.FC = () => {
             >
               {isSub ? 'Go to My Subscription' : 'Done'}
             </button>
-          </div>
+          </motion.div>
         ) : (
           <form onSubmit={handlePay} className="mt-4 space-y-5">
             {/* Promo Code & Bill Breakdown */}
