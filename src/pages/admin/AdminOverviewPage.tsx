@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import {
   AlertTriangle,
   BadgeCheck,
@@ -24,7 +25,10 @@ export const AdminOverviewPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="rounded-2xl border border-[#E9E9EB] bg-white p-5">
+        <motion.div
+          whileHover={{ y: -3 }}
+          className="rounded-2xl border border-[#E9E9EB] bg-white p-5 shadow-2xs transition hover:border-[#FC8019]/40"
+        >
           <div className="flex items-center justify-between text-xs font-semibold text-[#686B78]">
             <span>Total Students & Active Passes</span>
             <Users className="h-4 w-4 text-[#FC8019]" aria-hidden="true" />
@@ -35,9 +39,12 @@ export const AdminOverviewPage: React.FC = () => {
           <p className="mt-1 text-xs font-semibold text-[#267E3E]">
             {activeSubs} active subscriptions (73.6% active)
           </p>
-        </div>
+        </motion.div>
 
-        <div className="rounded-2xl border border-[#E9E9EB] bg-white p-5">
+        <motion.div
+          whileHover={{ y: -3 }}
+          className="rounded-2xl border border-[#E9E9EB] bg-white p-5 shadow-2xs transition hover:border-[#FC8019]/40"
+        >
           <div className="flex items-center justify-between text-xs font-semibold text-[#686B78]">
             <span>Registered Messes</span>
             <Store className="h-4 w-4 text-[#FC8019]" aria-hidden="true" />
@@ -48,16 +55,19 @@ export const AdminOverviewPage: React.FC = () => {
           <p className="mt-1 text-xs text-[#686B78]">
             {pendingVerifications} awaiting FSSAI & hygiene approval
           </p>
-        </div>
+        </motion.div>
 
-        <div className="rounded-2xl border border-[#E9E9EB] bg-white p-5">
+        <motion.div
+          whileHover={{ y: -3 }}
+          className="rounded-2xl border border-[#E9E9EB] bg-white p-5 shadow-2xs transition hover:border-[#FC8019]/40"
+        >
           <div className="flex items-center justify-between text-xs font-semibold text-[#686B78]">
             <span>Monthly GMV Overview (Demo)</span>
             <IndianRupee className="h-4 w-4 text-[#267E3E]" aria-hidden="true" />
           </div>
           <p className="font-display mt-2 text-3xl font-extrabold text-[#267E3E]">₹24.8L</p>
           <p className="mt-1 text-xs text-[#686B78]">Simulated campus subscription volume</p>
-        </div>
+        </motion.div>
 
         <div className="rounded-2xl border border-[#E9E9EB] bg-white p-5">
           <div className="flex items-center justify-between text-xs font-semibold text-[#686B78]">

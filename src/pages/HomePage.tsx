@@ -23,6 +23,8 @@ import { MotionReveal } from '../components/MotionReveal';
 import { LiveSwapPlayground } from '../components/LiveSwapPlayground';
 import { SavingsCalculator } from '../components/SavingsCalculator';
 import { ComparisonSection } from '../components/ComparisonSection';
+import { KhanaSkipSection } from '../components/KhanaSkipSection';
+import { AajKyaKhayeinSection } from '../components/AajKyaKhayeinSection';
 import { assetUrl } from '../utils/assetUrl';
 
 const FAQS = [
@@ -260,6 +262,8 @@ export const HomePage: React.FC = () => {
         </MotionReveal>
       </section>
 
+      <AajKyaKhayeinSection />
+
       {/* SMART MESS RECOMMENDATIONS */}
       <section className="bg-[#F7F7F7] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -305,6 +309,8 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <KhanaSkipSection />
 
       <LiveSwapPlayground />
 
