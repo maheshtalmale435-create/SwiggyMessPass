@@ -97,6 +97,17 @@ input:user-valid {
   scrollbar-width: none;
 }
 
+@media (max-width: 767px) {
+  html,
+  body {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Motion Graphics Keyframes */
 @keyframes mp-fade-up {
   from {

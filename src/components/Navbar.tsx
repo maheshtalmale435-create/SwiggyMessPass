@@ -326,11 +326,11 @@ export const Navbar: React.FC = () => {
             aria-label="Select campus hub"
             value={state.campusHub}
             onChange={(e) => setCampusHub(e.target.value)}
-            className="max-w-[148px] shrink-0 truncate rounded-xl border border-[#E9E9EB] bg-white px-2.5 py-2 text-[11px] font-bold text-[#282C3F] focus:border-[#FC8019] focus:outline-none"
+            className="max-w-[126px] shrink-0 truncate rounded-xl border border-[#E9E9EB] bg-white px-2 py-2 text-[11px] font-bold text-[#282C3F] focus:border-[#FC8019] focus:outline-none"
           >
             {CAMPUS_HUBS.map((hub) => (
               <option key={hub} value={hub}>
-                {hub.split(',')[0]}
+                {hub.split('&')[0].split(',')[0].trim()}
               </option>
             ))}
           </select>
@@ -344,7 +344,7 @@ export const Navbar: React.FC = () => {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search messes or dishes"
+              placeholder="Search messes, dishes..."
               aria-label="Search messes or dishes"
               className="w-full rounded-xl border border-[#E9E9EB] bg-white py-2 pl-8 pr-8 text-xs font-medium text-[#282C3F] placeholder-[#686B78] focus:border-[#FC8019] focus:outline-none"
             />

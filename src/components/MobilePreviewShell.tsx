@@ -27,35 +27,32 @@ export const MobilePreviewShell: React.FC = () => {
   return (
     <div className="flex min-h-screen flex-col bg-[#1F2230] text-white">
       {/* Top Preview Control Bar */}
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#282C3F] px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FC8019] text-white">
-            <Smartphone className="h-5 w-5" aria-hidden="true" />
+      <header className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#282C3F] px-4 py-2.5 sm:px-6">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FC8019] text-white">
+            <Smartphone className="h-4 w-4" aria-hidden="true" />
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="font-display text-sm font-extrabold">
-                Swiggy <span className="text-[#FC8019]">MessPass</span> — Mobile App Preview
+              <span className="font-display truncate text-xs font-extrabold sm:text-sm">
+                Swiggy <span className="text-[#FC8019]">MessPass</span> Mobile
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-[#4ADE80]">
+              <span className="hidden items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-[#4ADE80] sm:inline-flex">
                 <Wifi className="h-3 w-3" aria-hidden="true" />
-                {backendConnected ? 'API Live' : 'Local'}
+                {backendConnected ? 'API Live' : 'Demo'}
               </span>
             </div>
-            <p className="text-[11px] text-white/65">
-              Interactive 390 × 844 mobile viewport synced with your backend database
-            </p>
           </div>
         </div>
 
         {/* Quick Mobile Route Jumpers */}
-        <div className="hidden flex-wrap items-center gap-1.5 lg:flex">
+        <div className="hidden items-center gap-1 overflow-x-auto no-scrollbar xl:flex">
           {QUICK_ROUTES.map((r) => (
             <button
               key={r.path}
               type="button"
               onClick={() => setFrameRoute(r.path)}
-              className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+              className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
                 frameRoute === r.path
                   ? 'bg-[#FC8019] text-white'
                   : 'bg-white/10 text-white/80 hover:bg-white/20'
@@ -66,7 +63,7 @@ export const MobilePreviewShell: React.FC = () => {
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => setReloadKey((k) => k + 1)}
@@ -74,15 +71,15 @@ export const MobilePreviewShell: React.FC = () => {
             aria-label="Reload mobile frame"
             className="rounded-xl border border-white/15 bg-white/5 p-2 text-white/80 hover:bg-white/15"
           >
-            <RotateCw className="h-4 w-4" />
+            <RotateCw className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"
             onClick={() => setMobilePreview(false)}
-            className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-[#282C3F] shadow-sm transition hover:bg-[#FFF3E8] hover:text-[#FC8019]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-white px-3.5 py-2 text-xs font-extrabold text-[#282C3F] shadow-sm transition hover:bg-[#FFF3E8] hover:text-[#FC8019]"
           >
-            <Monitor className="h-4 w-4" aria-hidden="true" />
-            Switch to Desktop View
+            <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
+            Desktop View
           </button>
         </div>
       </header>

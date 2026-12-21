@@ -85,34 +85,36 @@ export const MySubscriptionPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Overview Stat Cards */}
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-[#E9E9EB] bg-white p-5 shadow-2xs">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#686B78]">
+      {/* Overview Stat Cards (2x2 compact grid on mobile, 4-col on desktop) */}
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-4 lg:grid-cols-4">
+        <div className="rounded-2xl border border-[#E9E9EB] bg-white p-3.5 shadow-2xs sm:p-5">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#686B78] sm:text-xs">
             <span>Active Plan</span>
-            <Ticket className="h-4 w-4 text-[#FC8019]" aria-hidden="true" />
+            <Ticket className="h-4 w-4 shrink-0 text-[#FC8019]" aria-hidden="true" />
           </div>
-          <p className="mt-2 text-base font-extrabold text-[#282C3F]">{state.subscription.planName}</p>
-          <p className="mt-1 text-xs text-[#686B78]">ID: {state.subscription.id}</p>
+          <p className="mt-1.5 line-clamp-2 text-xs font-extrabold text-[#282C3F] sm:mt-2 sm:text-base">
+            {state.subscription.planName}
+          </p>
+          <p className="mt-1 text-[10px] text-[#686B78] sm:text-xs">ID: {state.subscription.id}</p>
         </div>
 
-        <div className="flex items-center justify-between rounded-2xl border border-[#FC8019]/30 bg-[#FFF3E8]/60 p-5 shadow-2xs">
-          <div>
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#282C3F]">
-              <UtensilsCrossed className="h-4 w-4 text-[#FC8019]" aria-hidden="true" />
-              <span>Remaining Credits</span>
+        <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#FC8019]/30 bg-[#FFF3E8]/60 p-3.5 shadow-2xs sm:p-5">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1 text-[11px] font-semibold text-[#282C3F] sm:text-xs">
+              <UtensilsCrossed className="h-3.5 w-3.5 shrink-0 text-[#FC8019]" aria-hidden="true" />
+              <span className="truncate">Credits Left</span>
             </div>
-            <p className="font-display mt-2 text-3xl font-extrabold text-[#FC8019]">
+            <p className="font-display mt-1.5 text-2xl font-extrabold text-[#FC8019] sm:mt-2 sm:text-3xl">
               {state.subscription.remainingCredits}
-              <span className="ml-1.5 text-xs font-bold text-[#686B78]">
+              <span className="ml-1 text-[11px] font-bold text-[#686B78] sm:text-xs">
                 / {state.subscription.totalCredits}
               </span>
             </p>
-            <p className="mt-1 text-xs font-medium text-[#282C3F]">
-              {state.subscription.mealsUsed} meals used so far
+            <p className="mt-0.5 text-[10px] font-medium text-[#282C3F] sm:text-xs">
+              {state.subscription.mealsUsed} used
             </p>
           </div>
-          <svg width="56" height="56" viewBox="0 0 56 56" className="shrink-0 -rotate-90" aria-hidden="true">
+          <svg width="46" height="46" viewBox="0 0 56 56" className="shrink-0 -rotate-90 sm:h-14 sm:w-14" aria-hidden="true">
             <circle cx="28" cy="28" r="22" fill="none" stroke="#FFE2C7" strokeWidth="5" />
             <motion.circle
               cx="28"
@@ -134,36 +136,38 @@ export const MySubscriptionPage: React.FC = () => {
           </svg>
         </div>
 
-        <div className="rounded-2xl border border-[#E9E9EB] bg-white p-5 shadow-2xs">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#686B78]">
-            <span>Subscription Expiry</span>
-            <Calendar className="h-4 w-4 text-[#267E3E]" aria-hidden="true" />
+        <div className="rounded-2xl border border-[#E9E9EB] bg-white p-3.5 shadow-2xs sm:p-5">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#686B78] sm:text-xs">
+            <span>Expiry</span>
+            <Calendar className="h-4 w-4 shrink-0 text-[#267E3E]" aria-hidden="true" />
           </div>
-          <p className="mt-2 text-lg font-extrabold text-[#282C3F]">
+          <p className="mt-1.5 text-sm font-extrabold text-[#282C3F] sm:mt-2 sm:text-lg">
             {formatDateShort(state.subscription.expiryDate)}
           </p>
-          <p className="mt-1 text-xs font-semibold text-[#267E3E]">Active • Auto-skip protection on</p>
+          <p className="mt-1 text-[10px] font-semibold text-[#267E3E] sm:text-xs">
+            Active • Skip protection
+          </p>
         </div>
 
-        <div className="rounded-2xl border border-[#E9E9EB] bg-white p-5 shadow-2xs">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#686B78]">
-            <span>Next Scheduled Meal</span>
-            <Clock className="h-4 w-4 text-[#FC8019]" aria-hidden="true" />
+        <div className="rounded-2xl border border-[#E9E9EB] bg-white p-3.5 shadow-2xs sm:p-5">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#686B78] sm:text-xs">
+            <span>Next Meal</span>
+            <Clock className="h-4 w-4 shrink-0 text-[#FC8019]" aria-hidden="true" />
           </div>
           {nextScheduled ? (
             <>
-              <p className="mt-2 truncate text-sm font-extrabold text-[#282C3F]">
+              <p className="mt-1.5 truncate text-xs font-extrabold text-[#282C3F] sm:mt-2 sm:text-sm">
                 {nextScheduled.messName}
               </p>
-              <p className="mt-0.5 text-xs text-[#686B78]">
+              <p className="mt-0.5 truncate text-[10px] text-[#686B78] sm:text-xs">
                 {formatDateShort(nextScheduled.date)} • {formatSlotLabel(nextScheduled.slot)}
               </p>
               <Link
                 to={`/orders?id=${nextScheduled.id}`}
-                className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#FC8019] hover:underline"
+                className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-[#FC8019] hover:underline sm:mt-2 sm:text-xs"
               >
                 <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
-                Open QR Pass
+                Open QR
               </Link>
             </>
           ) : (
