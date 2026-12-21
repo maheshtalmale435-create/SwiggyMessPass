@@ -8,14 +8,13 @@ import {
   Gauge,
   LayoutDashboard,
   Menu,
-  Smartphone,
   Store,
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export const PartnerLayout: React.FC = () => {
-  const { state, setPartnerMessId, loginAsRole, setMobilePreview, isMobileFrameChild } = useApp();
+  const { state, setPartnerMessId, loginAsRole } = useApp();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const activeMess =
@@ -122,16 +121,6 @@ export const PartnerLayout: React.FC = () => {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            {!isMobileFrameChild && (
-              <button
-                type="button"
-                onClick={() => setMobilePreview(true)}
-                className="hidden items-center gap-1.5 rounded-xl border border-[#FC8019]/40 bg-[#FFF3E8] px-3 py-1.5 text-xs font-bold text-[#FC8019] hover:bg-[#FC8019] hover:text-white md:inline-flex"
-              >
-                <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
-                Mobile View
-              </button>
-            )}
             <span className="hidden rounded-full bg-[#ECFDF3] px-3 py-1 text-xs font-bold text-[#267E3E] sm:inline-flex">
               FSSAI Verified Partner
             </span>

@@ -185,9 +185,6 @@ interface AppContextValue {
   isLoading: boolean;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
-  mobilePreview: boolean;
-  setMobilePreview: (v: boolean) => void;
-  isMobileFrameChild: boolean;
   authModalOpen: boolean;
   authModalInitialTab: Exclude<UserRole, null>;
   openAuthModal: (tab?: Exclude<UserRole, null>) => void;
@@ -253,15 +250,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [backendConnected, setBackendConnected] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [mobilePreview, setMobilePreview] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalInitialTab, setAuthModalInitialTab] = useState<Exclude<UserRole, null>>('student');
   const [checkoutIntent, setCheckoutIntent] = useState<CheckoutIntent | null>(null);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
-
-  const isMobileFrameChild =
-    typeof window !== 'undefined' &&
-    (window.location.search.includes('view=mobile') || window.self !== window.top);
 
   useEffect(() => {
     if (!backendConnected) {
@@ -806,9 +798,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     isLoading,
     searchQuery,
     setSearchQuery,
-    mobilePreview,
-    setMobilePreview,
-    isMobileFrameChild,
     authModalOpen,
     authModalInitialTab,
     openAuthModal,

@@ -10,7 +10,6 @@ import {
   Mic,
   Search,
   ShieldCheck,
-  Smartphone,
   Store,
   User,
   Wallet,
@@ -25,8 +24,6 @@ export const Navbar: React.FC = () => {
     backendConnected,
     searchQuery,
     setSearchQuery,
-    setMobilePreview,
-    isMobileFrameChild,
     setCampusHub,
     openAuthModal,
     logout,
@@ -199,19 +196,6 @@ export const Navbar: React.FC = () => {
 
         {/* Right: Single-line Utility Controls */}
         <div className="flex shrink-0 items-center gap-2">
-          {/* Mobile App View Toggle */}
-          {!isMobileFrameChild && (
-            <button
-              type="button"
-              onClick={() => setMobilePreview(true)}
-              title="Preview in Mobile App View"
-              className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#FC8019]/40 bg-[#FFF3E8] px-3 py-2 text-xs font-bold text-[#FC8019] transition hover:bg-[#FC8019] hover:text-white md:inline-flex"
-            >
-              <Smartphone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Mobile View</span>
-            </button>
-          )}
-
           {/* Notification Bell */}
           <div className="relative shrink-0">
             <button

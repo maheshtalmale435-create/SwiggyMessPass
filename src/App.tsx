@@ -1,12 +1,11 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
-import { AppProvider, useApp } from './context/AppContext';
+import { AppProvider } from './context/AppContext';
 import { StudentLayout } from './layouts/StudentLayout';
 import { PartnerLayout } from './layouts/PartnerLayout';
 import { AdminLayout } from './layouts/AdminLayout';
 import { AuthModal } from './components/AuthModal';
 import { PaymentCheckoutModal } from './components/PaymentCheckoutModal';
-import { MobilePreviewShell } from './components/MobilePreviewShell';
 import { ToastContainer } from './components/ToastContainer';
 
 import { HomePage } from './pages/HomePage';
@@ -31,17 +30,12 @@ import { AdminDirectoryPage } from './pages/admin/AdminDirectoryPage';
 import { AdminDisputesPage } from './pages/admin/AdminDisputesPage';
 
 function AppRoutes() {
-  const { mobilePreview, isMobileFrameChild } = useApp();
+  return (
+    <BrowserRouterWrapper />
+  );
+}
 
-  if (mobilePreview && !isMobileFrameChild) {
-    return (
-      <>
-        <MobilePreviewShell />
-        <ToastContainer />
-      </>
-    );
-  }
-
+function BrowserRouterWrapper() {
   return (
     <HashRouter>
       <Routes>

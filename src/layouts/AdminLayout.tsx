@@ -9,14 +9,13 @@ import {
   MapPin,
   Menu,
   ShieldCheck,
-  Smartphone,
   Users,
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export const AdminLayout: React.FC = () => {
-  const { state, backendConnected, loginAsRole, setMobilePreview, isMobileFrameChild } = useApp();
+  const { state, backendConnected, loginAsRole } = useApp();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
 
@@ -153,16 +152,6 @@ export const AdminLayout: React.FC = () => {
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#267E3E]" />
                 Live API
               </span>
-            )}
-            {!isMobileFrameChild && (
-              <button
-                type="button"
-                onClick={() => setMobilePreview(true)}
-                className="hidden items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#FC8019]/40 bg-[#FFF3E8] px-3 py-1.5 text-xs font-bold text-[#FC8019] transition hover:bg-[#FC8019] hover:text-white md:inline-flex"
-              >
-                <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
-                Mobile View
-              </button>
             )}
             <Link
               to="/"
